@@ -1,18 +1,19 @@
-'use client';
+"use client";
 
-import { authenticate } from '@/app/lib/actions';
-import { Button } from '@/app/ui/button';
-import { lusitana } from '@/app/ui/fonts';
-import { ArrowRightIcon } from '@heroicons/react/20/solid';
+import { ArrowRightIcon } from "@heroicons/react/20/solid";
 import {
   AtSymbolIcon,
   ExclamationCircleIcon,
   KeyIcon,
-} from '@heroicons/react/24/outline';
-import { useFormState, useFormStatus } from 'react-dom';
+} from "@heroicons/react/24/outline";
+import { useFormState, useFormStatus } from "react-dom";
+
+import { authenticate } from "@/app/lib/actions";
+import { Button } from "@/app/ui/button";
+import { lusitana } from "@/app/ui/fonts";
 
 export default function LoginForm() {
-  const [state, dispatch] = useFormState(authenticate, undefined);
+  const [errorMessage, dispatch] = useFormState(authenticate, undefined);
 
   return (
     <form action={dispatch} className="space-y-3">
@@ -67,10 +68,10 @@ export default function LoginForm() {
           aria-live="polite"
           aria-atomic="true"
         >
-          {state === 'CredentialsSignin' && (
+          {errorMessage && (
             <>
               <ExclamationCircleIcon className="h-5 w-5 text-red-500" />
-              <p className="text-sm text-red-500">Invalid credentials</p>
+              <p className="text-sm text-red-500">{errorMessage}</p>
             </>
           )}
         </div>

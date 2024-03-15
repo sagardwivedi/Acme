@@ -17,7 +17,6 @@ export const authConfig = {
       }
       return true;
     },
-    
   },
   trustHost: true,
   providers: [], // Add providers with an empty array for now
